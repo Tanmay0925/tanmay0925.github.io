@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shelfwise · Grocery orders</title>
+    <link rel="stylesheet" href="market.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Shelfwise</strong><span id="badge"></span>
+      <nav>
+        <button id="reset">Reset sample</button
+        ><button id="load">Import CSV</button
+        ><input id="file" type="file" hidden accept=".csv" />
+      </nav>
+    </header>
+    <main>
+      <div class="mast">
+        <div>
+          <div id="date"></div>
+          <h1>Weekly <span>restock</span></h1>
+        </div>
+        <div class="summary">
+          <div>
+            <div id="total"></div>
+            <span id="counts"></span>
+          </div>
+          <button id="save">Export order ↓</button>
+        </div>
+      </div>
+      <p id="note"></p>
+      <div id="error" role="alert"></div>
+      <div class="desk">
+        <aside>
+          <label
+            >Forecast<select id="policy">
+              <option value="last">Last week</option>
+              <option value="boost">Gradient boosting</option>
+            </select></label
+          >
+          <label
+            >Lead days<input id="rate" type="number" min="0" max="30" value="2"
+          /></label>
+          <label
+            >Safety stock<select id="param">
+              <option value="0">None</option>
+              <option value="1.28" selected>Standard</option>
+              <option value="1.65">High</option>
+            </select></label
+          >
+          <details>
+            <summary>Adjust inventory</summary>
+            <label
+              >Stock change per item<input
+                id="stock"
+                type="number"
+                value="0" /></label
+            ><label
+              >Units per pack<input
+                id="pack"
+                type="number"
+                min="1"
+                placeholder="Per item" /></label
+            ><label
+              >Shelf life · days<input
+                id="life"
+                type="number"
+                min="1"
+                placeholder="Per item"
+            /></label>
+          </details>
+        </aside>
+        <section class="sheet">
+          <nav id="filters">
+            <button data-filter="all">All</button
+            ><button data-filter="rush">Expedite</button
+            ><button data-filter="cap">Shelf cap</button
+            ><button data-filter="hold">Hold</button
+            ><input
+              id="search"
+              aria-label="Search items"
+              type="search"
+              placeholder="Find item…"
+            />
+          </nav>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item · 14-day sales</th>
+                  <th>Stock</th>
+                  <th>Last 7d</th>
+                  <th>ML 7d</th>
+                  <th>Pack</th>
+                  <th>
+                    <button id="sort" title="Sort by suggested order">
+                      Order ↕
+                    </button>
+                  </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="body"></tbody>
+            </table>
+          </div>
+          <p>
+            Expedite means stock may run out before delivery. Shelf cap limits
+            the order to what could sell before expiry.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <h2>Forecast accuracy</h2>
+        <p id="results"></p>
+        <p>
+          Each CSV item needs at least 28 consecutive days. Use whole numbers
+          for stock, pack size and shelf days. The latest stock values apply.
+          All processing stays in this tab.
+        </p>
+        <a
+          href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K"
+          >FreshRetailNet-50K · Dingdong · CC BY 4.0</a
+        >
+        <button id="template">Example CSV ↓</button>
+      </footer>
+    </main>
+    <script src="model.js"></script>
+    <script src="forecast.js"></script>
+    <script src="engine.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

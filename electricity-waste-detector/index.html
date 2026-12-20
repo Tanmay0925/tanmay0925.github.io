@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gridwatch — Hourly electricity report</title>
+    <link rel="stylesheet" href="meter.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Gridwatch</strong><span id="badge"></span>
+      <nav>
+        <button id="reset">Use archive</button
+        ><button id="load">Import CSV</button
+        ><input id="file" type="file" accept=".csv" hidden />
+      </nav>
+    </header>
+    <main>
+      <div class="toolbar">
+        <nav>
+          <select id="day" aria-label="Reading date"></select
+          ><button id="older" aria-label="Earlier reading">←</button
+          ><button id="newer" aria-label="Later reading">→</button>
+        </nav>
+        <aside>
+          <label
+            >₹ / kWh<input
+              id="rate"
+              type="number"
+              min="0"
+              step=".5"
+              value="8" /></label
+          ><label
+            >Sensitivity<select id="param">
+              <option value="0">High</option>
+              <option value="1" selected>Standard</option>
+              <option value="2">Low</option>
+            </select></label
+          >
+        </aside>
+      </div>
+      <div role="alert" id="error"></div>
+      <section class="summary">
+        <div>
+          <h1>Daily electricity use</h1>
+          <div id="headline"></div>
+        </div>
+        <div id="stats"></div>
+      </section>
+      <div
+        id="plot"
+        tabindex="0"
+        role="slider"
+        aria-label="Inspect hourly electricity readings"
+        aria-valuemin="0"
+        aria-valuemax="23"
+      ></div>
+      <div class="readout">
+        <div class="legend">
+          <span>Meter</span><span>Flagged</span><span>Forecast</span>
+        </div>
+        <div id="probe"></div>
+      </div>
+      <div class="title">
+        <h2>Hours to investigate</h2>
+        <button id="save">↓ Export alerts</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Measured</th>
+              <th>Forecast</th>
+              <th>Extra kWh</th>
+              <th>Isolation score</th>
+              <th>Extra cost</th>
+            </tr>
+          </thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+      <p>
+        Alerts identify unusual use. An appliance running intentionally can also
+        trigger one. Costs use the tariff you enter.
+      </p>
+      <details>
+        <summary>Model evaluation &amp; meter data</summary>
+        <p id="results"></p>
+        <p>
+          Gradient boosting predicts the next hour using calendar features and
+          the previous seven days. An Isolation Forest scores unusually high
+          readings. Its score is not a probability. This model learned from one
+          French household.
+        </p>
+        <a href="https://doi.org/10.24432/C58K54"
+          >UCI household electricity data · Hebrail &amp; Berard · CC BY 4.0</a
+        >
+      </details>
+      <footer>
+        <span
+          >CSV · At least eight complete days of hourly kWh, starting at
+          midnight. The last day is scored locally.</span
+        ><button id="template">Example CSV</button>
+      </footer>
+    </main>
+    <script src="model.js"></script>
+    <script src="readings.js"></script>
+    <script src="engine.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

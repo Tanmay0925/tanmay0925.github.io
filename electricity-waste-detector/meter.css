@@ -1,0 +1,288 @@
+@font-face {
+  font-family: Plex;
+  src: url(fonts/ibm-plex-sans.woff2);
+  font-weight: 100 700;
+}
+@font-face {
+  font-family: Meter;
+  src: url(fonts/ibm-plex-mono.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  --red: #bf3915;
+  --line: #d2d3cb;
+  --ink: #202822;
+  color: var(--ink);
+  background: #fafaf6;
+  margin: auto;
+  width: min(1120px, 92%);
+  font:
+    16px/1.45 Plex,
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header,
+.toolbar,
+nav,
+footer,
+.summary,
+.readout,
+aside,
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 20px 0 16px;
+  border-bottom: 3px solid var(--ink);
+}
+strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -1px;
+  font-size: 24px;
+}
+strong:before {
+  content: "";
+  display: block;
+  width: 31px;
+  height: 27px;
+  transform: skew(-16deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #e44b1c 0 5px,
+    transparent 5px 8px
+  );
+}
+#badge {
+  margin-right: auto;
+  color: #59635e;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+button,
+select,
+input {
+  background: transparent;
+  border: 1px solid #bfc5bc;
+  border-radius: 0;
+  color: inherit;
+  padding: 7px 12px;
+  font:
+    500 14px Plex,
+    sans-serif;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button:hover {
+  background: #e8ebe3;
+}
+button:disabled {
+  opacity: 0.4;
+}
+#load {
+  background: var(--ink);
+  color: white;
+}
+#rate {
+  width: 84px;
+}
+#day {
+  border: 0;
+  font-size: 19px;
+  padding-left: 0;
+}
+.toolbar {
+  padding: 16px 0 9px;
+}
+.toolbar nav {
+  gap: 3px;
+}
+aside label {
+  font-size: 13px;
+}
+aside select,
+aside input {
+  margin-left: 6px;
+}
+.summary {
+  align-items: flex-end;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 24px;
+}
+.summary h1 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+#headline {
+  font-size: clamp(50px, 6.5vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+#headline span {
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+  color: #66716c;
+}
+#stats {
+  display: flex;
+  gap: clamp(12px, 4vw, 60px);
+  font-size: 14px;
+  color: #535f56;
+}
+#stats b {
+  display: block;
+  font-size: clamp(18px, 2.6vw, 32px);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+#stats div:first-child b,
+#error {
+  color: var(--red);
+}
+#plot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#plot svg {
+  width: 100%;
+  display: block;
+}
+#plot text {
+  font:
+    12px Meter,
+    monospace;
+  fill: #59655e;
+}
+.readout {
+  border-top: 1px solid var(--ink);
+  padding: 12px 0;
+  font-size: 14px;
+}
+#probe {
+  font:
+    13px Meter,
+    monospace;
+  color: var(--red);
+}
+.legend {
+  display: flex;
+  gap: 16px;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  background: #566c60;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+}
+.legend span:nth-child(2):before {
+  background: #ec5b2b;
+}
+.legend span:last-child:before {
+  height: 3px;
+  background: #131a15;
+  vertical-align: middle;
+}
+.title {
+  margin: 15px 0 8px;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th,
+td {
+  text-align: right;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 500;
+  color: #515c53;
+  border-top: 1px solid;
+}
+td {
+  font:
+    14px Meter,
+    monospace;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+td:nth-child(4),
+td:last-child {
+  color: var(--red);
+}
+tbody tr:hover {
+  background: #ffe8dc;
+}
+details,
+footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+footer,
+p {
+  color: #556158;
+  font-size: 14px;
+}
+a {
+  color: inherit;
+}
+@media (max-width: 720px) {
+  .summary {
+    align-items: start;
+    flex-direction: column;
+  }
+  #stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  aside {
+    gap: 5px;
+  }
+  header {
+    gap: 6px;
+  }
+  #badge {
+    margin: 0;
+  }
+  .readout {
+    gap: 6px;
+  }
+  #probe {
+    font-size: 12px;
+  }
+  #stats div {
+    font-size: 12px;
+  }
+}
