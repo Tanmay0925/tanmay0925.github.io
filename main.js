@@ -1,19 +1,42 @@
 const $=s=>document.querySelector(s)
 const projects=[
- ['Gridwatch','Energy · Anomaly detection','Explore 90 days of household electricity readings or import an hourly CSV. Compare predicted use with actual readings and investigate unusual spikes. A flagged hour needs a closer look.','electricity-waste-detector/index.html','#123b35','#b8f6c9'],
- ['Shelfwise','Retail · Forecasting','Change stock, delivery times and shelf life to plan a grocery order. Repeating last week’s sales beat my trained model on the test week, so the planner defaults to that simpler forecast. Switch between both to see the difference.','grocery-reorder-planner/index.html','#652f20','#ffc884'],
- ['Notes RAG','NLP · Document retrieval','Search the sample lecture notes or bring a PDF. Check each result against its source page. Search works without a key. Optional generated answers use your own Gemini key.','https://tanmay0925-notes-rag.static.hf.space/','#212c4a','#cfc5ff','notes-rag'],
- ['News classifier','NLP · Text classification','Paste an article to see which writing patterns the model recognizes. It reached 95.27% accuracy on 12,736 held-out WELFake articles. It cannot verify factual claims.','news.html','#362539','#ffb2bc','Fake_news_detector']]
-
-const palette=[['#62968b','#c7f7d6'],['#cc6750','#ffd295'],['#7363a9','#e4ceff'],['#bd6d8a','#ffc4aa']]
-$('#list').innerHTML=projects.map(([name,type,copy,url,,,repo],i)=>`
+ {
+  name:'Gridwatch', category:'Energy', method:'Anomaly detection',
+  copy:'Find unusual spikes in household power use. Compare hourly readings with the model’s forecast and see how much each spike could cost.',
+  detail:'90 days of readings',url:'electricity-waste-detector/index.html',colors:['#9dbdb5','#dce9cb']
+ },
+ {
+  name:'Shelfwise', category:'Retail', method:'Demand forecasting',
+  copy:'Plan a grocery order around stock, delivery times and expiry dates. Compare a trained forecast with last week’s sales before exporting your order.',
+  detail:'30 store and product pairs',url:'grocery-reorder-planner/index.html',colors:['#edac88','#f9d9ad']
+ },
+ {
+  name:'Notes RAG', category:'Education', method:'Document retrieval',
+  copy:'Ask a question about a PDF and jump straight to the pages that answer it. Search is free. Optional AI answers require your own Gemini key.',
+  detail:'Page-level citations',url:'https://tanmay0925-notes-rag.static.hf.space/',colors:['#aaa2dc','#e3ddf7'],repo:'notes-rag'
+ },
+ {
+  name:'News classifier', category:'Media', method:'Text classification',
+  copy:'Test how closely an article’s writing resembles examples labeled real or fake in WELFake. The model analyzes language and cannot verify facts.',
+  detail:'95.27% held-out accuracy',url:'news.html',colors:['#e7acaf','#ffddcc'],repo:'Fake_news_detector'
+ }
+]
+$('#list').innerHTML=projects.map(({name,category,method,copy,detail,url,colors,repo})=>`
 <article>
-<a class="preview" aria-label="Launch ${name}" href="${url}" style="--bg:${palette[i][0]};--shine:${palette[i][1]}">
-<div class="window" inert aria-hidden="true"><iframe tabindex="-1" loading="lazy" title="${name} preview" src="${url}"></iframe></div>
-<span class="play" aria-hidden="true">Run project</span></a>
-<div class="mono">${type}</div><h3>${name}</h3><p>${copy}</p>
-<div class="actions"><a class="btn run" href="${url}"><i></i>Run project</a>${repo?'<a class="plain" href="https://github.com/Tanmay0925/'+repo+'">GitHub</a>':''}</div>
+ <a class="preview" aria-label="Launch ${name}" href="${url}" style="--bg:${colors[0]};--shine:${colors[1]}">
+  <div class="window" inert aria-hidden="true"><div class="chrome"><b></b><b></b><b></b></div><iframe tabindex="-1" loading="lazy" title="${name} preview" src="${url}"></iframe></div>
+  <span class="play" aria-hidden="true">Run project</span>
+ </a>
+ <div class="summary">
+  <div class="category">${category}<span></span>${method}</div>
+  <h3>${name}</h3>
+  <p>${copy}</p>
+  <div class="fact"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 16V9m5 7V3m5 13v-6m5 6V6"/></svg>${detail}</div>
+  <div class="actions"><a class="btn run" href="${url}"><i></i>Run project</a>${repo?'<a class="plain" href="https://github.com/Tanmay0925/'+repo+'">GitHub</a>':''}</div>
+ </div>
 </article>`).join('')
+
+
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const modal=$('dialog'),live=$('dialog iframe')
 const size=new ResizeObserver(items=>items.forEach(({target,contentRect})=>target.style.setProperty('--scale',contentRect.width/1100)))
@@ -29,7 +52,7 @@ document.querySelectorAll('article').forEach((article,i)=>{
  for(const link of article.querySelectorAll('.run,.preview'))link.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey)return
   e.preventDefault()
-  $('.toolbar strong').textContent=live.title=projects[i][0]
+  $('.toolbar strong').textContent=live.title=projects[i].name
   $('.toolbar a').href=live.src=link.href
   modal.style.transformOrigin=e.detail?e.clientX+'px '+e.clientY+'px':'center'
   modal.showModal()
